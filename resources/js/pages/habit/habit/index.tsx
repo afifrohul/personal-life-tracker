@@ -22,7 +22,7 @@ interface HabitIndexProps {
 export default function Index({ habits, filters }: HabitIndexProps) {
     return (
         <AppLayout breadcrumbs={breadcrumbs}>
-            <Head title="Flowcash" />
+            <Head title="Habit" />
             <div className="flex h-full flex-1 flex-col gap-4 overflow-x-auto rounded-xl p-4">
                 <TableHabit paginationData={habits} filters={filters} />
             </div>
