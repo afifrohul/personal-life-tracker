@@ -69,7 +69,6 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/habits/{id}/edit', [HabitController::class, 'edit'])->name('habits.edit');
     Route::put('/habits/{id}', [HabitController::class, 'update'])->name('habits.update');
     Route::delete('/habits/{id}', [HabitController::class, 'destroy'])->name('habits.destroy');
-    Route::get('/habits', [HabitController::class, 'index'])->name('habits.index');
     
     Route::get('/habit-logs', [HabitLogController::class, 'index'])->name('habit-logs.index');
     Route::post('/habit-logs', [HabitLogController::class, 'store'])->name('habit-logs.store');
