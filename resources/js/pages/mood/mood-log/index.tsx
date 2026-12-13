@@ -31,7 +31,6 @@ import {
     Angry,
     CalendarDays,
     CalendarIcon,
-    Clock,
     Frown,
     Meh,
     RotateCcw,
@@ -432,15 +431,6 @@ export default function Index({ mood_logs, filters }: MoodLogIndexProps) {
                                                                     {format(
                                                                         item.date,
                                                                         'dd MMMM yyyy',
-                                                                    )}
-                                                                </p>
-                                                            </div>
-                                                            <div className="flex items-center gap-1.5">
-                                                                <Clock className="h-3 w-3" />
-                                                                <p className="italic">
-                                                                    {format(
-                                                                        item.created_at!,
-                                                                        'HH.ii',
                                                                     )}
                                                                 </p>
                                                             </div>
