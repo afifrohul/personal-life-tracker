@@ -19,7 +19,16 @@ import type { Pagination, Project } from '@/types/data';
 import { router } from '@inertiajs/react';
 import { tableFeatures, type ColumnDef } from '@tanstack/react-table';
 import { format } from 'date-fns';
-import { CirclePause, Eye, RotateCcw, Search } from 'lucide-react';
+import {
+    ALargeSmall,
+    CalendarCheck2,
+    CirclePause,
+    Eye,
+    Info,
+    MousePointer2,
+    RotateCcw,
+    Search,
+} from 'lucide-react';
 import { useState } from 'react';
 import { FaCheckCircle } from 'react-icons/fa';
 import { FiLoader } from 'react-icons/fi';
@@ -77,7 +86,12 @@ export default function TableProject({
         },
         {
             accessorKey: 'name',
-            header: 'Name',
+            header: () => (
+                <div className="flex items-center gap-1">
+                    <ALargeSmall className="h-4 w-4" />
+                    <p>Name</p>
+                </div>
+            ),
             cell: ({ row }) =>
                 row.original.name?.length > 30
                     ? row.original.name.substring(0, 30) + '...'
@@ -85,7 +99,12 @@ export default function TableProject({
         },
         {
             accessorKey: 'description',
-            header: 'Description',
+            header: () => (
+                <div className="flex items-center gap-1">
+                    <ALargeSmall className="h-4 w-4" />
+                    <p>Description</p>
+                </div>
+            ),
             cell: ({ row }) =>
                 row.original.description?.length > 30
                     ? row.original.description.substring(0, 30) + '...'
@@ -93,7 +112,12 @@ export default function TableProject({
         },
         {
             accessorKey: 'status',
-            header: 'Status',
+            header: () => (
+                <div className="flex items-center gap-1">
+                    <Info className="h-4 w-4" />
+                    <p>Status</p>
+                </div>
+            ),
             cell: ({ row }) =>
                 row.original.status === 'completed' ? (
                     <SubtleBadge
@@ -117,13 +141,23 @@ export default function TableProject({
         },
         {
             accessorKey: 'created_at',
-            header: 'Created At',
+            header: () => (
+                <div className="flex items-center gap-1">
+                    <CalendarCheck2 className="h-4 w-4" />
+                    <p>Created At</p>
+                </div>
+            ),
             cell: (info) =>
                 format(new Date(info.getValue() as string), 'dd MMMM yyyy'),
         },
         {
             id: 'actions',
-            header: 'Actions',
+            header: () => (
+                <div className="flex items-center gap-1">
+                    <MousePointer2 className="h-4 w-4" />
+                    <p>Actions</p>
+                </div>
+            ),
             cell: ({ row }) => (
                 <div className="flex justify-start gap-2">
                     <Button

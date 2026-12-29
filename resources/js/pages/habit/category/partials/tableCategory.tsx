@@ -11,7 +11,7 @@ import { lucideIcons } from '@/lib/lucide-icons';
 import type { Category, Pagination } from '@/types/data';
 import { router } from '@inertiajs/react';
 import { tableFeatures, type ColumnDef } from '@tanstack/react-table';
-import { Search } from 'lucide-react';
+import { ClipboardPen, Component, MousePointer2, Search } from 'lucide-react';
 import { useState } from 'react';
 import { useDebouncedCallback } from 'use-debounce';
 
@@ -64,12 +64,22 @@ export default function TableCategory({
         },
         {
             accessorKey: 'name',
-            header: 'Category Name',
+            header: () => (
+                <div className="flex items-center gap-1">
+                    <ClipboardPen className="h-4 w-4" />
+                    <p>Category Name</p>
+                </div>
+            ),
             cell: (info) => info.getValue(),
         },
         {
             accessorKey: 'icon',
-            header: 'Icon',
+            header: () => (
+                <div className="flex items-center gap-1">
+                    <Component className="h-4 w-4" />
+                    <p>Icon</p>
+                </div>
+            ),
             cell: ({ row }) => {
                 const iconName = row.original.icon;
                 const IconComponent = (lucideIcons as Record<string, any>)[
@@ -92,7 +102,12 @@ export default function TableCategory({
         },
         {
             id: 'actions',
-            header: 'Actions',
+            header: () => (
+                <div className="flex items-center gap-1">
+                    <MousePointer2 className="h-4 w-4" />
+                    <p>Actions</p>
+                </div>
+            ),
             cell: ({ row }) => (
                 <div className="flex justify-start gap-2">
                     <EditButton

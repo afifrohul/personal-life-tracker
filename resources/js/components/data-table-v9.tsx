@@ -70,7 +70,7 @@ export default function DataTable<
                                 {headerGroup.headers.map((header) => (
                                     <th
                                         key={header.id}
-                                        className="px-4 py-2 text-left select-none"
+                                        className="px-4 py-2 text-left font-medium text-muted-foreground/80 select-none"
                                     >
                                         {header.isPlaceholder ? null : (
                                             <div
@@ -88,6 +88,7 @@ export default function DataTable<
                                                         ? header.column.getToggleSortingHandler()
                                                         : undefined
                                                 }
+                                                className='flex gap-2 items-center'
                                             >
                                                 <table.FlexRender
                                                     header={header}

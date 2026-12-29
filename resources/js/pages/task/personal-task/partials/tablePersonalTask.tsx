@@ -26,7 +26,18 @@ import type { Pagination, PersonalTask } from '@/types/data';
 import { router } from '@inertiajs/react';
 import { tableFeatures, type ColumnDef } from '@tanstack/react-table';
 import { format } from 'date-fns';
-import { CalendarDays, CirclePause, Eye, RotateCcw, Search } from 'lucide-react';
+import {
+    ALargeSmall,
+    CalendarCheck2,
+    CalendarDays,
+    CirclePause,
+    Eye,
+    Info,
+    MousePointer2,
+    RotateCcw,
+    Search,
+    Star,
+} from 'lucide-react';
 import { useState } from 'react';
 import { FaCheckCircle, FaCircle } from 'react-icons/fa';
 import { FiLoader } from 'react-icons/fi';
@@ -95,7 +106,12 @@ export default function TablePersonalTask({
         },
         {
             accessorKey: 'title',
-            header: 'Title',
+            header: () => (
+                <div className="flex items-center gap-1">
+                    <ALargeSmall className="h-4 w-4" />
+                    <p>Title</p>
+                </div>
+            ),
             cell: ({ row }) =>
                 row.original.title?.length > 30
                     ? row.original.title.substring(0, 30) + '...'
@@ -103,7 +119,12 @@ export default function TablePersonalTask({
         },
         {
             accessorKey: 'description',
-            header: 'Description',
+            header: () => (
+                <div className="flex items-center gap-1">
+                    <ALargeSmall className="h-4 w-4" />
+                    <p>Description</p>
+                </div>
+            ),
             cell: ({ row }) =>
                 row.original.description?.length > 30
                     ? row.original.description.substring(0, 30) + '...'
@@ -111,7 +132,12 @@ export default function TablePersonalTask({
         },
         {
             accessorKey: 'priority',
-            header: 'Priority',
+            header: () => (
+                <div className="flex items-center gap-1">
+                    <Star className="h-4 w-4" />
+                    <p>Priority</p>
+                </div>
+            ),
             cell: ({ row }) =>
                 row.original.priority === 'low' ? (
                     <SubtleBadge
@@ -135,7 +161,12 @@ export default function TablePersonalTask({
         },
         {
             accessorKey: 'status',
-            header: 'Status',
+            header: () => (
+                <div className="flex items-center gap-1">
+                    <Info className="h-4 w-4" />
+                    <p>Status</p>
+                </div>
+            ),
             cell: ({ row }) =>
                 row.original.status === 'completed' ? (
                     <SubtleBadge
@@ -150,7 +181,7 @@ export default function TablePersonalTask({
                         icon={<FiLoader className="h-2.5 w-2.5" />}
                     />
                 ) : (
-            <SubtleBadge
+                    <SubtleBadge
                         color="rose"
                         label={'Pending'}
                         icon={<CirclePause className="h-2.5 w-2.5" />}
@@ -159,7 +190,12 @@ export default function TablePersonalTask({
         },
         {
             accessorKey: 'due_date',
-            header: 'Due Date',
+            header: () => (
+                <div className="flex items-center gap-1">
+                    <CalendarCheck2 className="h-4 w-4" />
+                    <p>Due Date</p>
+                </div>
+            ),
             cell: ({ row }) => {
                 if (row.original.due_date != null) {
                     return format(
@@ -173,7 +209,12 @@ export default function TablePersonalTask({
         },
         {
             id: 'actions',
-            header: 'Actions',
+            header: () => (
+                <div className="flex items-center gap-1">
+                    <MousePointer2 className="h-4 w-4" />
+                    <p>Actions</p>
+                </div>
+            ),
             cell: ({ row }) => (
                 <div className="flex justify-start gap-2">
                     <Button

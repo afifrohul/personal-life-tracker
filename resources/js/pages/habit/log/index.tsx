@@ -33,9 +33,14 @@ import { Head, router } from '@inertiajs/react';
 import { tableFeatures, type ColumnDef } from '@tanstack/react-table';
 import { format } from 'date-fns';
 import {
+    Boxes,
+    CalendarCheck2,
     ChevronDownIcon,
     ChevronLeft,
     ChevronRight,
+    FolderPlus,
+    MousePointer2,
+    PersonStanding,
     SquarePen,
 } from 'lucide-react';
 import { useState } from 'react';
@@ -66,7 +71,12 @@ export default function Index({ logs, selectedDate, habits }: LogIndexProps) {
         },
         {
             accessorKey: 'category',
-            header: 'Category',
+            header: () => (
+                <div className="flex items-center gap-1">
+                    <Boxes className="h-4 w-4" />
+                    <p>Category</p>
+                </div>
+            ),
             cell: ({ row }) => {
                 const iconName = row.original.habit?.habit_category?.icon;
                 const IconComponent = iconName
@@ -89,7 +99,12 @@ export default function Index({ logs, selectedDate, habits }: LogIndexProps) {
         },
         {
             accessorKey: 'habit',
-            header: 'Habit',
+            header: () => (
+                <div className="flex items-center gap-1">
+                    <PersonStanding className="h-4 w-4" />
+                    <p>Habit</p>
+                </div>
+            ),
             cell: ({ row }) => {
                 const iconName = row.original.habit?.icon;
                 const IconComponent = iconName
@@ -115,7 +130,12 @@ export default function Index({ logs, selectedDate, habits }: LogIndexProps) {
         },
         {
             accessorKey: 'exp_gain',
-            header: 'Exp Gain',
+            header: () => (
+                <div className="flex items-center gap-1">
+                    <FolderPlus className="h-4 w-4" />
+                    <p>Exp Gain</p>
+                </div>
+            ),
             cell: ({ row }) => {
                 return (
                     <div>
@@ -131,13 +151,23 @@ export default function Index({ logs, selectedDate, habits }: LogIndexProps) {
         },
         {
             accessorKey: 'date',
-            header: 'Date',
+            header: () => (
+                <div className="flex items-center gap-1">
+                    <CalendarCheck2 className="h-4 w-4" />
+                    <p>Date</p>
+                </div>
+            ),
             cell: (info) =>
                 format(new Date(info.getValue() as string), 'dd MMMM yyyy'),
         },
         {
             id: 'actions',
-            header: 'Actions',
+            header: () => (
+                <div className="flex items-center gap-1">
+                    <MousePointer2 className="h-4 w-4" />
+                    <p>Actions</p>
+                </div>
+            ),
             cell: ({ row }) => (
                 <div className="flex justify-start gap-2">
                     <Button

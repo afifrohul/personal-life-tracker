@@ -12,7 +12,15 @@ import { lucideIcons } from '@/lib/lucide-icons';
 import type { Habit, Pagination } from '@/types/data';
 import { router } from '@inertiajs/react';
 import { tableFeatures, type ColumnDef } from '@tanstack/react-table';
-import { Search } from 'lucide-react';
+import {
+    Boxes,
+    ChartNoAxesColumn,
+    ClipboardPen,
+    Component,
+    MousePointer2,
+    PaintBucket,
+    Search,
+} from 'lucide-react';
 import { useState } from 'react';
 import { FaCircle } from 'react-icons/fa';
 import { useDebouncedCallback } from 'use-debounce';
@@ -66,26 +74,43 @@ export default function TableHabit({
         },
         {
             accessorKey: 'name',
-            header: 'Habit Name',
+            header: () => (
+                <div className="flex items-center gap-1">
+                    <ClipboardPen className="h-4 w-4" />
+                    <p>Habit Name</p>
+                </div>
+            ),
             cell: (info) => info.getValue(),
         },
         {
             accessorKey: 'color',
-            header: 'Color',
+            header: () => (
+                <div className="flex items-center gap-1">
+                    <PaintBucket className="h-4 w-4" />
+                    <p>Color</p>
+                </div>
+            ),
             cell: ({ row }) => {
                 return (
                     <div
-                        className={`py-0.5 px-1 w-fit rounded`}
+                        className={`w-fit rounded px-1 py-0.5`}
                         style={{ backgroundColor: row.original.color }}
                     >
-                        <p className='uppercase text-white' >{row.original.color}</p>
+                        <p className="text-white uppercase">
+                            {row.original.color}
+                        </p>
                     </div>
                 );
             },
         },
         {
             accessorKey: 'difficulty',
-            header: 'Difficulty',
+            header: () => (
+                <div className="flex items-center gap-1">
+                    <ChartNoAxesColumn className="h-4 w-4" />
+                    <p>Difficulty</p>
+                </div>
+            ),
             cell: ({ row }) =>
                 row.original.difficulty === 'easy' ? (
                     <SubtleBadge
@@ -109,7 +134,12 @@ export default function TableHabit({
         },
         {
             accessorKey: 'icon',
-            header: 'Icon',
+            header: () => (
+                <div className="flex items-center gap-1">
+                    <Component className="h-4 w-4" />
+                    <p>Icon</p>
+                </div>
+            ),
             cell: ({ row }) => {
                 const iconName = row.original.icon;
                 const IconComponent = (lucideIcons as Record<string, any>)[
@@ -132,7 +162,12 @@ export default function TableHabit({
         },
         {
             accessorKey: 'category',
-            header: 'Category',
+            header: () => (
+                <div className="flex items-center gap-1">
+                    <Boxes className="h-4 w-4" />
+                    <p>Category</p>
+                </div>
+            ),
             cell: ({ row }) => {
                 const iconName = row.original.habit_category?.icon;
                 const IconComponent = iconName
@@ -155,7 +190,12 @@ export default function TableHabit({
         },
         {
             id: 'actions',
-            header: 'Actions',
+            header: () => (
+                <div className="flex items-center gap-1">
+                    <MousePointer2 className="h-4 w-4" />
+                    <p>Actions</p>
+                </div>
+            ),
             cell: ({ row }) => (
                 <div className="flex justify-start gap-2">
                     <EditButton url={`/habits/${row.original.id}/edit`} />

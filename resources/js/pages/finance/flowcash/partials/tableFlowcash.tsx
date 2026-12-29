@@ -29,11 +29,17 @@ import type { ColumnDef, SortingState } from '@tanstack/react-table';
 import { rowSortingFeature, tableFeatures } from '@tanstack/react-table';
 import { format } from 'date-fns';
 import {
+    ALargeSmall,
     ArrowDownLeft,
     ArrowUpRight,
+    Boxes,
+    Calendar1,
     CalendarDays,
+    DollarSign,
+    MousePointer2,
     RotateCcw,
     Search,
+    SquareSlash,
 } from 'lucide-react';
 import { useState } from 'react';
 import { type DateRange } from 'react-day-picker';
@@ -155,12 +161,22 @@ export default function TableFlowcash({
         },
         {
             accessorKey: 'description',
-            header: 'Description',
+            header: () => (
+                <div className="flex items-center gap-1">
+                    <ALargeSmall className="h-4 w-4" />
+                    <p>Description</p>
+                </div>
+            ),
             cell: (info) => info.getValue(),
         },
         {
             accessorKey: 'category',
-            header: 'Category',
+            header: () => (
+                <div className="flex items-center gap-1">
+                    <Boxes className="h-4 w-4" />
+                    <p>Category</p>
+                </div>
+            ),
             cell: ({ row }) => {
                 const iconName = row.original.flowcash_category?.icon;
                 const IconComponent = iconName
@@ -183,7 +199,12 @@ export default function TableFlowcash({
         },
         {
             accessorKey: 'type',
-            header: 'Type',
+            header: () => (
+                <div className="flex items-center gap-1">
+                    <SquareSlash className="h-4 w-4" />
+                    <p>Type</p>
+                </div>
+            ),
             cell: ({ row }) =>
                 row.original.type === 'income' ? (
                     <SubtleBadge
@@ -201,13 +222,23 @@ export default function TableFlowcash({
         },
         {
             accessorKey: 'date',
-            header: 'Date',
+            header: () => (
+                <div className="flex items-center gap-1">
+                    <Calendar1 className="h-4 w-4" />
+                    <p>Date</p>
+                </div>
+            ),
             cell: (info) =>
                 format(new Date(info.getValue() as string), 'dd MMMM yyyy'),
         },
         {
             accessorKey: 'amount',
-            header: 'Amount',
+            header: () => (
+                <div className="flex items-center gap-1">
+                    <DollarSign className="h-4 w-4" />
+                    <p>Amount</p>
+                </div>
+            ),
             cell: ({ row }) => (
                 <p
                     className={`font-medium ${row.original.type === 'income' ? 'text-teal-500' : 'text-rose-500'}`}
@@ -219,7 +250,12 @@ export default function TableFlowcash({
 
         {
             id: 'actions',
-            header: 'Actions',
+            header: () => (
+                <div className="flex items-center gap-1">
+                    <MousePointer2 className="h-4 w-4" />
+                    <p>Actions</p>
+                </div>
+            ),
             cell: ({ row }) => (
                 <div className="flex justify-start gap-2">
                     <EditButton url={`/flowcashes/${row.original.id}/edit`} />
